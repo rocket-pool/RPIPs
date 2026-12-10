@@ -4,13 +4,13 @@ title: Protocol Development
 description: Determines the process around core protocol development and funding
 author: Darren Langley (@langers)
 discussions-to: https://dao.rocketpool.net/t/dev-team-funding/2038
-status: Draft
+status: Final
 type: Meta
 created: 2026-09-03
 requires: RPIP-10, RPIP-37, RPIP-81
-vote-to: 
-vote-date: 
-vote-result: 
+vote-to: https://rocketdash.net/vote/0x1fad33d73483a42e31dc2e8d7ef9c7f53186a8eddf6cfdd2bdc4dbc5a42f1295
+vote-date: 2026-11-26
+vote-result: Passed
 ---
 
 ## Abstract
