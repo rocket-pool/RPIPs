@@ -4,13 +4,16 @@ title: Protocol Development
 description: Determines the process around core protocol development and funding
 author: Darren Langley (@langers)
 discussions-to: https://dao.rocketpool.net/t/dev-team-funding/2038
-status: Final 
+status: Obsolete
 type: Meta
 created: 2023-10-31
 vote-to: https://vote.rocketpool.net/#/proposal/0xcf65db682d2392ba723af437168b0fb528567f1765678d2ef88b92a0edc04b12
 vote-date: 2024-02-12
 vote-result: Passed
 ---
+
+## \>\> NOTICE <<
+This RPIP has been made obsolete by the passage of [RPIP-88](RPIP-88.md).
 
 ## Abstract
 To ensure the long-term sustainability and continued innovation of the Rocket Pool protocol, this document lays out the high-level roles, responsibilities, processes, and funding for core protocol development.
