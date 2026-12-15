@@ -7,7 +7,7 @@ discussions-to: https://dao.rocketpool.net/t/dev-team-funding/2038
 status: Final
 type: Meta
 created: 2026-09-03
-requires: RPIP-10, RPIP-37, RPIP-81
+requires: 10, 37, 81
 vote-to: https://rocketdash.net/vote/0x1fad33d73483a42e31dc2e8d7ef9c7f53186a8eddf6cfdd2bdc4dbc5a42f1295
 vote-date: 2026-11-26
 vote-result: Passed
