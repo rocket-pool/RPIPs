@@ -7,20 +7,20 @@ discussions-to: <TBD>
 status: Draft
 type: Protocol
 category: Core
-created: 2026-12-29
+created: 2026-12-30
 requires: 33, 60
 ---
 
 ## Abstract
 
 This RPIP documents and explains on-chain pDAO proposal #15, which lowers the protocol upgrade delay parameter (`upgrade.delay` in `rocketDAOProtocolSettingsSecurity`, introduced as `upgrade_delay` in [RPIP-60](RPIP-60.md)) from `7 days` to `1 day` (`86400` seconds), the lowest value allowed by its existing contract guardrail.
-The lowered delay grants Rocket Pool additional time to develop and audit the PQAI (post-quantum and post-AI) protocol upgrade, which is more challenging due to the accelerated Ethereum consensus-layer timeline agreed to on ACDE #252.
+The lowered delay grants Rocket Pool additional time to develop and audit the PQAI (post-quantum and post-AI) protocol upgrade, which is more challenging due to the accelerated Ethereum consensus-layer timeline proposed on ACDE #252.
 
-Once deployed, `upgrade.delay` will be restored to `7 days` via a follow-up on-chain pDAO proposal or directly by the upgrade.
+Once deployed, `upgrade.delay` is intended to be restored to `7 days` via a follow-up on-chain pDAO proposal or directly by the upgrade.
 
 ## Motivation
 
-At ACDE #252 on December 29, 2026, Ethereum core developers locked in a fork reordering that pulls the consensus-layer PQAI migration ahead of the Bogotá frame-transactions fork.
+At ACDE #252 on December 29, 2026, Ethereum core developers adopted a new default fork order that pulls the consensus-layer PQAI migration ahead of the Bogotá frame-transactions fork.
 Under the updated plan, EIP-8483 (post-quantum validator key registration) moves out of Bogotá into a small execution-layer companion fork shipping with Heze, followed directly by Izar (post-quantum consensus with `leanXMSS`).
 The tentative fastest-case timeline presented on the call targets Heze on mainnet around January 27, 2027, and Izar in a window of late January to early February 2027 (with exact dates still TBD, depending on audits and staker readiness).
 Unregistered validators are expected to be exited at Izar rather than permitted late registration.
@@ -28,7 +28,7 @@ Unregistered validators are expected to be exited at Izar rather than permitted 
 To prepare for Heze and Izar, Rocket Pool needs to develop, audit, and deploy a PQAI-ready protocol upgrade so validators can register post-quantum keys through their withdrawal-credential contracts and remain compatible with post-Izar consensus changes.
 Under the current setting, deploying a contract upgrade through the oDAO requires at least 1 week of oDAO voting delay (`proposal.vote.delay.time`) plus `7 days` of `upgrade.delay` before execution.
 Lowering `upgrade.delay` to `1 day` frees up 6 days that can instead be spent on implementation, testing, and auditing.
-A separate oDAO vote may lower the oDAO voting delay, which could buy an additional ~7 days.
+A separate oDAO vote may lower the oDAO voting delay, which could buy an additional 6 days.
 
 The on-chain pDAO parameter change vote ([RPIP-33](RPIP-33.md)) takes 3 weeks to complete (1 week of vote delay followed by two 1-week voting phases).
 Because proposal #15 was created on December 29, 2026 at 19:49:35 UTC, it cannot execute until January 19, 2027 at 19:49:35 UTC.
@@ -85,7 +85,7 @@ Lowering `upgrade.delay` alongside a potential oDAO vote to reduce `proposal.vot
 
 During `upgrade.delay`, a passed oDAO upgrade remains in the `Pending` state and can be vetoed by the Security Council. Lowering `upgrade.delay` to `1 day` reduces the window for the Security Council to propose, vote on, and execute a veto.
 
-Because this change is temporary and will be reverted to `7 days` after the PQAI upgrade is deployed, this increased exposure is time-limited.
+Because this change is temporary and is intended to be reverted to `7 days` after the PQAI upgrade is deployed, this increased exposure is time-limited.
 The Security Council must remain able to react to proposals within the reduced window for the duration of this change.
 
 ## Copyright
