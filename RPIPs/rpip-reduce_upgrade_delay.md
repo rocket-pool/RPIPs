@@ -7,7 +7,7 @@ discussions-to: <TBD>
 status: Draft
 type: Protocol
 category: Core
-created: 2026-11-29
+created: 2026-12-29
 requires: 33, 60
 ---
 
@@ -16,7 +16,7 @@ requires: 33, 60
 This RPIP documents and explains on-chain pDAO proposal #15, which lowers the protocol upgrade delay parameter (`upgrade.delay` in `rocketDAOProtocolSettingsSecurity`, introduced as `upgrade_delay` in [RPIP-60](RPIP-60.md)) from `7 days` to `1 day` (`86400` seconds), the lowest value allowed by its existing contract guardrail.
 The lowered delay grants Rocket Pool additional time to develop and audit the PQAI (post-quantum and post-AI) protocol upgrade, which is more challenging due to the accelerated Ethereum consensus-layer timeline agreed to on ACDE #252.
 
-Once the upgrade has been deployed, `upgrade.delay` will be restored to `7 days` through a follow-up on-chain pDAO proposal.
+Once deployed, `upgrade.delay` will be restored to `7 days` via a follow-up on-chain pDAO proposal or directly by the upgrade.
 
 ## Motivation
 
@@ -30,7 +30,8 @@ Under the current setting, deploying a contract upgrade through the oDAO require
 Lowering `upgrade.delay` to `1 day` frees up 6 days that can instead be spent on implementation, testing, and auditing.
 A separate oDAO vote may lower the oDAO voting delay, which could buy an additional ~7 days.
 
-The on-chain pDAO parameter change vote ([RPIP-33](RPIP-33.md)) takes 3 weeks to complete (1 week of vote delay followed by two 1-week voting phases). Therefore, proposal #15 cannot execute until January 19, 2027.
+The on-chain pDAO parameter change vote ([RPIP-33](RPIP-33.md)) takes 3 weeks to complete (1 week of vote delay followed by two 1-week voting phases).
+Because proposal #15 was created on December 29, 2026 at 19:49:35 UTC, it cannot execute until January 19, 2027 at 19:49:35 UTC.
 
 ## Specification
 
@@ -41,18 +42,35 @@ This specification documents the following pDAO protocol parameter change:
 | `rocketDAOProtocolSettingsSecurity` | `upgrade.delay` | uint256 | `7 days` (`604800`) | `1 day` (`86400`) | `>= 1 day & <= 30 days` |
 
 - `upgrade.delay` in `rocketDAOProtocolSettingsSecurity` SHALL be set to `86400` seconds (`1 day`) via on-chain pDAO proposal #15.
-- After the PQAI upgrade has been deployed, `upgrade.delay` SHOULD be set back to `604800` seconds (`7 days`) via a follow-up on-chain pDAO proposal.
+- The PQAI upgrade MAY set `upgrade.delay` back to `604800` seconds (`7 days`). If it doesn't, `upgrade.delay` SHOULD be set back via a follow-up on-chain pDAO proposal.
 
 ## Rationale
 
-`1 day` (`86400` seconds) is the lowest value permitted by the existing guardrail (`>= 1 day & <= 30 days`) in `RocketDAOProtocolSettingsSecurity`.
+`1 day` (`86400` seconds) is the lowest value permitted by the existing guardrail (`>= 1 day & <= 30 days`).
 Choosing the guardrail minimum maximizes the time recovered (6 days) without needing a smart contract upgrade.
 
 Given the compressed PQAI schedule coming out of ACDE #252, additional time for development and security audits directly lowers the risk of shipping bugs in the PQAI upgrade.
 In this situation, reducing implementation and audit risk outweighs the temporary reduction in post-vote upgrade delay.
 
 This change is intended as a temporary measure for the PQAI upgrade.
-Once the PQAI upgrade is deployed on mainnet, returning `upgrade.delay` to `7 days` via a subsequent on-chain pDAO vote restores the protocol's normal upgrade guardrail posture.
+Once the PQAI upgrade is deployed on mainnet, returning `upgrade.delay` to `7 days` restores the protocol's normal upgrade guardrail posture.
+
+## Process and Timing
+
+The established governance process for changing a pDAO parameter (as used for [RPIP-78](RPIP-78.md)) is:
+
+- Publish a forum post with a sentiment poll and an RPIP in Draft status.
+- Once the sentiment poll shows promising community sentiment and the RPIP is finalized, start the on-chain vote.
+
+Following this process would have pushed execution of the proposal back to at least January 27, 2027, which may have been too late to matter for the protocol upgrade.
+Therefore, proposal #15 was started immediately on December 29, 2026 at 19:49:35 UTC, and the sentiment poll will run in parallel:
+
+- **Proposal created:** December 29, 2026 at 19:49:35 UTC
+- **Phase 1 voting:** January 5, 2027 at 19:49:35 UTC to January 12, 2027 at 19:49:35 UTC
+- **Phase 2 voting:** January 12, 2027 at 19:49:35 UTC to January 19, 2027 at 19:49:35 UTC
+- **Earliest execution:** January 19, 2027 at 19:49:35 UTC
+
+Because voting does not open until January 5, 2027 and Phase 1 runs through January 12, 2027, pDAO members can wait for the sentiment poll to close and show promising community sentiment before voting on the on-chain proposal.
 
 ## Security Considerations
 
@@ -61,7 +79,7 @@ Once the PQAI upgrade is deployed on mainnet, returning `upgrade.delay` to `7 da
 [RPIP-60](RPIP-60.md) originally chose a 7-day `upgrade_delay` so participants would have at least ~14 days (`proposal.vote.delay.time` plus `upgrade.delay`) to exit ETH positions ahead of an adverse upgrade.
 [RPIP-58](RPIP-58.md) and [RPIP-61](RPIP-61.md) also note the 7-day upgrade delay as a reaction window if a compromised oDAO attempts to remove those guardrails through a contract upgrade.
 
-Lowering `upgrade.delay` alongside a potential oDAO vote to reduce `proposal.vote.delay.time` can shorten this window to ~1 day. This leaves insufficient time for node operators to exit validators prior to upgrade execution, making the protocol entirely dependent on the Security Council veto during this period.
+Lowering `upgrade.delay` alongside a potential oDAO vote to reduce `proposal.vote.delay.time` can shorten this window to ~2 days. This leaves insufficient time for node operators to exit validators prior to upgrade execution, making the protocol entirely dependent on the Security Council veto during this period.
 
 ### Shorter Security Council Veto Window
 
