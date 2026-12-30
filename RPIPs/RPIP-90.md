@@ -28,7 +28,7 @@ Unregistered validators are expected to be exited at Izar rather than permitted 
 To prepare for Heze and Izar, Rocket Pool needs to develop, audit, and deploy a PQAI-ready protocol upgrade so validators can register post-quantum keys through their withdrawal-credential contracts and remain compatible with post-Izar consensus changes.
 Under the current setting, deploying a contract upgrade through the oDAO requires at least 1 week of oDAO voting delay (`proposal.vote.delay.time`) plus `7 days` of `upgrade.delay` before execution.
 Lowering `upgrade.delay` to `1 day` frees up 6 days that can instead be spent on implementation, testing, and auditing.
-A separate oDAO vote may lower the oDAO voting delay, which could buy an additional 6 days.
+A separate oDAO vote may lower the oDAO voting delay, which could buy up to ~7 additional days.
 
 The on-chain pDAO parameter change vote ([RPIP-33](RPIP-33.md)) takes 3 weeks to complete (1 week of vote delay followed by two 1-week voting phases).
 Because proposal #15 was created on December 29, 2026 at 19:49:35 UTC, it cannot execute until January 19, 2027 at 19:49:35 UTC.
