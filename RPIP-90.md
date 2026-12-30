@@ -1,5 +1,5 @@
 ---
-rpip: #<to be assigned>
+rpip: 90
 title: Reduce Protocol Upgrade Delay
 description: Temporarily lower the protocol upgrade delay to 1 day to give more time for the PQAI upgrade.
 author: knoshua (@knoshua)
